@@ -4,6 +4,8 @@
    · Cada diapositiva trae sus propios colores (rojo navideño, azul de la marca, naranja de los botones):
      se ve igual de día y de noche, como un aviso impreso. Todo el texto pasa 4,5:1 sobre su fondo.
    · Sin JS: una fila que se desliza con el dedo (scroll-snap), sin flechas ni puntos.
+   · Video (el de Navidad, formato TV 16:9): ocupa el lugar del dibujo, más ancho, con portada y los controles del
+     navegador; en el celular va arriba a todo lo ancho. Al reproducirlo el carrusel se queda quieto (promos.js).
    · Con JS: flechas, puntos y cambio automático cada 7 s (la barrita del punto activo muestra el tiempo). Espera con el
      puntero o el foco sobre las promociones y fuera de pantalla; con el botón de pausa o al usar cualquier mando queda
      quieta. Con movimiento reducido no cambia sola.
@@ -73,6 +75,11 @@
 .promo__visual--dibujo svg { width: 100%; height: auto; overflow: visible; }
 .promo__visual--imagen { width: clamp(10rem, 26vw, 20rem); }
 .promo__visual--imagen img { width: 100%; max-height: 17rem; object-fit: contain; border-radius: var(--radio-chico); }
+/* video en formato TV (16:9): columna más ancha que la del dibujo, con marco dorado suave sobre el rojo navideño */
+.promo--video { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.promo__visual--video { width: 100%; max-width: 36rem; justify-self: end; }
+.promo__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radio-chico); background: #14050a; box-shadow: 0 18px 42px rgb(0 0 0 / 0.38), 0 0 0 1px rgb(255 214 120 / 0.4); }
+.promo__video:focus-visible { outline: 3px solid var(--promo-texto); outline-offset: 3px; }
 
 /* ---------- estilos ---------- */
 /* navidad: rojo de tarjeta navideña, nieve que cae despacio a la derecha y el árbol de luces que titila */
@@ -125,4 +132,9 @@ html.calmo .promo--navidad::before, html.calmo .promo__luces { animation: none; 
   .promos__flecha { display: none; }
   .promos__eyebrow { letter-spacing: 0.08em; }
   .promos__eyebrow::before { width: 20px; }
+}
+/* celular: el video arriba, a todo lo ancho (el texto debajo) */
+@media (max-width: 639px) {
+  .promo--video { grid-template-columns: minmax(0, 1fr); }
+  .promo__visual--video { order: -1; justify-self: stretch; width: 100%; max-width: none; }
 }

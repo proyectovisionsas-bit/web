@@ -8,6 +8,8 @@
      El reloj corre solo con el banner a la vista, sin el puntero ni el foco sobre las promociones y con la pestaña
      visible; si no, espera donde iba. .is-corriendo hace que la barrita del punto activo (promos.css) avance a la par.
      Usar flechas o puntos, o deslizar la fila, lo deja quieto (el botón ▶ lo reanuda): nada cambia mientras alguien lee.
+   · si una promoción trae video (el de Navidad, formato TV): al darle reproducir, el carrusel se queda quieto
+     (como al usar cualquier mando) y, si la persona pasa a otra promoción, el video se pausa.
    (El reloj es de JS y no el animationend de la barrita: Chrome a veces da por terminada una animación que estaba
    en pausa justo cuando arranca, y el carrusel saltaba a la siguiente al llegar a él.)
    ============================================================ */
@@ -39,6 +41,7 @@ PV.sections.promos = {
     var controles = PV.$('.promos__controles', sec);
     var puntos = PV.$('.promos__puntos', sec);
     var pausa = PV.$('.promos__pausa', sec);
+    var videos = PV.$$('.promo__video', sec);
     var DURACION = 7000;
     var auto = !PV.reduced;
     var actual = -1, destino = -1, programadoHasta = 0, pausado = false;
@@ -75,6 +78,7 @@ PV.sections.promos = {
     function marcar(i) {
       if (i === actual) return;
       actual = i;
+      videos.forEach(function (v) { if (!v.paused && !vis[i].contains(v)) v.pause(); });   // pasó a otra promoción
       botones.forEach(function (b, j) {
         if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       });
@@ -138,6 +142,8 @@ PV.sections.promos = {
     } else {
       pausa.hidden = true;
     }
+
+    videos.forEach(function (v) { v.addEventListener('play', detener); });   // lo está viendo: nada cambia solo
 
     controles.hidden = false;
     puntos.hidden = false;
